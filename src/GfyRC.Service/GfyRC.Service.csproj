@@ -1,0 +1,16 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <PublishAot>true</PublishAot>
+    <InvariantGlobalization>true</InvariantGlobalization>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\GfyRC.Application\GfyRC.Application.csproj" />
+    <ProjectReference Include="..\GfyRC.Infrastructure\GfyRC.Infrastructure.csproj" />
+    <ProjectReference Include="..\GfyRC.Interfaces\GfyRC.Interfaces.csproj" />
+    <ProjectReference Include="..\GfyRC.Utils\GfyRC.Utils.csproj" />
+  </ItemGroup>
+
+</Project>

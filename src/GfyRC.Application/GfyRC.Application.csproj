@@ -1,0 +1,11 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\GfyRC.Interfaces\GfyRC.Interfaces.csproj" />
+    <ProjectReference Include="..\GfyRC.Utils\GfyRC.Utils.csproj" />
+  </ItemGroup>
+
+</Project>
