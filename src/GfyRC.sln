@@ -5,7 +5,7 @@ VisualStudioVersion = 17.14.36518.9
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GfyRC.Service", "GfyRC.Service\GfyRC.Service.csproj", "{E32D294A-EAAD-4AE3-95C6-26F21F7077AB}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GdyRC.Unit.Tests", "GdyRC.Unit.Tests\GdyRC.Unit.Tests.csproj", "{A528D7B2-7A15-4DDF-A37E-9CB101771189}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GfyRC.Unit.Tests", "GfyRC.Unit.Tests\GfyRC.Unit.Tests.csproj", "{A528D7B2-7A15-4DDF-A37E-9CB101771189}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GfyRC.Interfaces", "GfyRC.Interfaces\GfyRC.Interfaces.csproj", "{12245306-320F-4B5D-9104-A4CE8DA449FB}"
 EndProject
