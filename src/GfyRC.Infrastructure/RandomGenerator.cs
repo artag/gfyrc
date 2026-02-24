@@ -1,5 +1,5 @@
 ﻿using System.Security.Cryptography;
-using GfyRC.Interfaces;
+using GfyRC.Interfaces.Infrastructure;
 
 namespace GfyRC.Infrastructure;
 
