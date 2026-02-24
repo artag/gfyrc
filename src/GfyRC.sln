@@ -31,6 +31,8 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "2_Application", "2_Applicat
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "3_Infrastructure", "3_Infrastructure", "{6A1240DD-C98A-4ECD-B748-FB5BC571862A}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GfyRC.Logger.ZeroLog", "GfyRC.Logger.ZeroLog\GfyRC.Logger.ZeroLog.csproj", "{74288437-BD17-4701-895A-E71AD6EFBCED}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -61,6 +63,10 @@ Global
 		{6CA0241A-9323-4C18-895E-5D5C96A605FB}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{6CA0241A-9323-4C18-895E-5D5C96A605FB}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{6CA0241A-9323-4C18-895E-5D5C96A605FB}.Release|Any CPU.Build.0 = Release|Any CPU
+		{74288437-BD17-4701-895A-E71AD6EFBCED}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{74288437-BD17-4701-895A-E71AD6EFBCED}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{74288437-BD17-4701-895A-E71AD6EFBCED}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{74288437-BD17-4701-895A-E71AD6EFBCED}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -70,6 +76,7 @@ Global
 		{33BAE3C2-561A-4544-ACF8-2443B93BF709} = {6A1240DD-C98A-4ECD-B748-FB5BC571862A}
 		{1DE0E1E1-8217-4B21-9DF7-259A848005C0} = {BC5265C0-2167-4E0F-92AB-B210D0ED75C4}
 		{6CA0241A-9323-4C18-895E-5D5C96A605FB} = {9B2E40E3-F1AC-45F4-883D-B9D228080B4B}
+		{74288437-BD17-4701-895A-E71AD6EFBCED} = {6A1240DD-C98A-4ECD-B748-FB5BC571862A}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {22AD688D-4E72-420E-B453-AE001A43A427}
