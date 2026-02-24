@@ -1,7 +1,7 @@
 ﻿namespace GfyRC.Interfaces.Infrastructure;
 
 /// <summary>
-/// Inbound TCP client.
+/// Outbound TCP client.
 /// </summary>
 public interface IOutboundTcpClient : IDIMarker, IDisposable
 {
