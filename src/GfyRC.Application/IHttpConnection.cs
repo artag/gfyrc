@@ -14,6 +14,6 @@ public interface IHttpConnection : IDIMarker
     /// <param name="bytesRead">Bytes read count.</param>
     /// <param name="upStream">Stream from client to server.</param>
     /// <param name="ct">Propagates notification that operations should be canceled.</param>
-    /// <returns>Represents an asynchronous operation.</returns>
-    Task Handle(byte[] buffer, int bytesRead, Stream upStream, CancellationToken ct);
+    /// <returns>An awaitable result of an asynchronous operation.</returns>
+    ValueTask Handle(byte[] buffer, int bytesRead, Stream upStream, CancellationToken ct);
 }
