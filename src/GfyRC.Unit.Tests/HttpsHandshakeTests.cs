@@ -1,38 +1,44 @@
 using FluentAssertions;
 using FluentAssertions.Execution;
-using GfyRC.Interfaces;
+using GfyRC.Application;
+using GfyRC.Interfaces.Infrastructure;
 using Microsoft.Extensions.DependencyInjection;
 using Moq;
 
-namespace GdyRC.Unit.Tests;
+namespace GfyRC.Unit.Tests;
 
-public class FragmentDataCommandTests : IDisposable
+/// <summary>
+/// Tests for <see cref="IHttpsHandshake"/>.
+/// </summary>
+public class HttpsHandshakeTests : IDisposable
 {
     private readonly Mock<IRandomGenerator> _generator;
-    private ServiceProvider _serviceProvider;
-    private readonly IFragmentDataCommand _sut;
+    private readonly ServiceProvider _serviceProvider;
+    private readonly IHttpsHandshake _sut;
 
-    public FragmentDataCommandTests()
+    /// <summary>
+    /// Initializes a new instance of the <see cref="HttpsHandshakeTests"/> class.
+    /// </summary>
+    public HttpsHandshakeTests()
     {
         _generator = new Mock<IRandomGenerator>();
         _serviceProvider = ServiceProviderUnderTest
             .Create((typeof(IRandomGenerator), _generator.Object));
-
-        _sut = _serviceProvider.GetRequiredService<IFragmentDataCommand>();
+        _sut = _serviceProvider.GetRequiredService<IHttpsHandshake>();
     }
 
     /// <inheritdoc />
     public void Dispose()
     {
-        _serviceProvider.Dispose();
+        _serviceProvider?.Dispose();
     }
 
 #pragma warning disable CA1861 // Avoid constant arrays as arguments
 
-    private sealed class FragmentDataCommandTestCases
+    private sealed class FragmentInitialTlsDataTestCases
         : TheoryData<byte[], byte[], int[]>
     {
-        public FragmentDataCommandTestCases()
+        public FragmentInitialTlsDataTestCases()
         {
             Add(
                 File.ReadAllBytes(@"TestData/784844488500_in.bin"),
@@ -91,8 +97,11 @@ public class FragmentDataCommandTests : IDisposable
 #pragma warning restore CA1861 // Avoid constant arrays as arguments
     }
 
+    /// <summary>
+    /// Test data fragmentation before handshake.
+    /// </summary>
     [Theory]
-    [ClassData(typeof(FragmentDataCommandTestCases))]
+    [ClassData(typeof(FragmentInitialTlsDataTestCases))]
     public void Fragment_binary_input_data(
         byte[] inputData, byte[] expected, int[] chunksLength)
     {
@@ -109,7 +118,7 @@ public class FragmentDataCommandTests : IDisposable
         g.Throws(new AssertionFailedException("Test failed"));
 
         // Act
-        var actual = _sut.Execute(inputData);
+        var actual = _sut.FragmentData(inputData);
 
         // Assert
         actual.Should().BeEquivalentTo(expected);
