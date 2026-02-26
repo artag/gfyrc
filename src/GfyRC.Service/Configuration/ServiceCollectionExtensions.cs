@@ -1,11 +1,12 @@
-﻿using System.Diagnostics.CodeAnalysis;
-using System.Reflection;
-using GfyRC.Application;
+﻿using GfyRC.Application;
 using GfyRC.Infrastructure;
 using GfyRC.Interfaces;
+using GfyRC.Logger.ZeroLog;
 using Microsoft.Extensions.DependencyInjection;
+using System.Diagnostics.CodeAnalysis;
+using System.Reflection;
 
-namespace GfyRC.Service;
+namespace GfyRC.Service.Configuration;
 
 /// <summary>
 /// Extension methods for <see cref="IServiceCollection"/>.
@@ -24,10 +25,12 @@ internal static class ServiceCollectionExtensions
     {
         var app = typeof(AssemblyApplicationMarker).Assembly;
         var inf = typeof(AssemblyInfrastructureMarker).Assembly;
+        var log = typeof(AssemblyLoggerZeroLogMarker).Assembly;
 
         return services
             .RegisterAllAsSingleton<IDIMarker>(app)
-            .RegisterAllAsSingleton<IDIMarker>(inf);
+            .RegisterAllAsSingleton<IDIMarker>(inf)
+            .RegisterAllAsSingleton<IDIMarker>(log);
     }
 
     [RequiresUnreferencedCode(
@@ -36,20 +39,25 @@ internal static class ServiceCollectionExtensions
     private static IServiceCollection RegisterAllAsSingleton<TBase>(
         this IServiceCollection services, Assembly assembly)
     {
+        var baseType = typeof(TBase);
         var implementations = assembly
             .GetTypes()
             .Where(t => t is { IsClass: true, IsAbstract: false }
-                        && typeof(TBase).IsAssignableFrom(t));
+                        && baseType.IsAssignableFrom(t));
 
-        foreach (var types in implementations)
+        Console.WriteLine($"--- Регистрация сервисов {assembly.GetName().Name} ---");
+
+        foreach (var type in implementations)
         {
-            var serviceInterface = types
+            var serviceInterface = type
                 .GetInterfaces()
                 .FirstOrDefault(i =>
-                    i != typeof(TBase)
-                    && typeof(TBase).IsAssignableFrom(i)) ?? typeof(TBase);
+                    i != baseType
+                    && baseType.IsAssignableFrom(i)) ?? baseType;
 
-            services.AddSingleton(serviceInterface, types);
+            Console.WriteLine($"[DI] {serviceInterface.Name} -> {type.Name}");
+
+            services.AddSingleton(serviceInterface, type);
         }
 
         return services;
@@ -64,11 +72,9 @@ internal static class ServiceCollectionExtensions
             .FirstOrDefault(s => s.ServiceType == typeof(TService));
 
         if (descriptor is null)
-        {
             return services;
-        }
 
-        services.AddSingleton<TService>(provider =>
+        services.AddSingleton(provider =>
         {
             var implementation = (TService)provider.CreateInstance(descriptor);
             return decoratorFactory(implementation, provider);
@@ -81,14 +87,10 @@ internal static class ServiceCollectionExtensions
         this IServiceProvider provider, ServiceDescriptor descriptor)
     {
         if (descriptor.ImplementationInstance is not null)
-        {
             return descriptor.ImplementationInstance;
-        }
 
         if (descriptor.ImplementationFactory is not null)
-        {
             return descriptor.ImplementationFactory(provider);
-        }
 
         return ActivatorUtilities.GetServiceOrCreateInstance(
             provider, descriptor.ImplementationType!);
