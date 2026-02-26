@@ -23,11 +23,15 @@ public interface ILog : IDIMarker
     /// <returns>Represents a log message being built.</returns>
     ILogMessage Warn();
 
+#pragma warning disable CA1716 // Identifiers should not match keywords
+
     /// <summary>
     /// Returns a log message builder of error level.
     /// </summary>
     /// <returns>Represents a log message being built.</returns>
     ILogMessage Error();
+
+#pragma warning restore CA1716 // Identifiers should not match keywords
 
     /// <summary>
     /// Logs a message of info level.
