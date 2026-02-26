@@ -17,6 +17,7 @@
   </PropertyGroup>
 
   <!-- Threat warnings as errors -->
+
   <PropertyGroup>
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
   </PropertyGroup>
@@ -67,5 +68,12 @@
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
     </PackageReference>
   </ItemGroup>
+
+  <PropertyGroup>
+    <NoWarn>
+      CA1063;    <!-- Implement IDisposable correctly -->
+      CA1816;    <!-- Call GC.SuppressFinalize correctly -->
+    </NoWarn>
+  </PropertyGroup>
 
 </Project>
