@@ -1,0 +1,9 @@
+{
+  "Proxy": {
+    "Port": 8882
+  },
+  "Logger": {
+    "PrefixFormat": "%date %time [%level] ",
+    "PoolSize": 1024
+  }
+}
