@@ -1,11 +1,19 @@
-using GfyRC.Service;
+using GfyRC.Service.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 
-namespace GdyRC.Unit.Tests;
+namespace GfyRC.Unit.Tests;
 
+/// <summary>
+/// Service provider <see cref="ServiceProvider"/> for testing purposes.
+/// </summary>
 internal static class ServiceProviderUnderTest
 {
+    /// <summary>
+    /// Creates a service provider <see cref="ServiceProvider"/> for tests.
+    /// </summary>
+    /// <param name="mappings">Mappings to replace registered services with test doubles.</param>
+    /// <returns>Service provider.</returns>
     public static ServiceProvider Create(
         params (Type ServiceType, object Instance)[]? mappings)
     {
