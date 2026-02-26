@@ -12,7 +12,7 @@
     }
   },
   "styleCopPlusRules": {
-    "maxLineLength": 80,
+    "maxLineLength": 100,
     "maxFileLength": 400,
     "maxPropertyAccessorLength": 40,
     "maxMethodLength": 24
