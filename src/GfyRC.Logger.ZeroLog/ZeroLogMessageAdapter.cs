@@ -7,7 +7,7 @@ namespace GfyRC.Logger.ZeroLog;
 /// ZeroLog <see cref="LogMessage"/> adapter to <see cref="ILogMessage"/>.
 /// </summary>
 /// <param name="logMessage">Represents a log message being built.</param>
-public struct ZeroLogMessageAdapter(
+public record struct ZeroLogMessageAdapter(
     LogMessage logMessage)
     : ILogMessage
 {
