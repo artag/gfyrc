@@ -1,10 +1,10 @@
-﻿using GfyRC.Application;
+﻿using System.Diagnostics.CodeAnalysis;
+using System.Reflection;
+using GfyRC.Application;
 using GfyRC.Infrastructure;
 using GfyRC.Interfaces;
 using GfyRC.Logger.ZeroLog;
 using Microsoft.Extensions.DependencyInjection;
-using System.Diagnostics.CodeAnalysis;
-using System.Reflection;
 
 namespace GfyRC.Service.Configuration;
 
