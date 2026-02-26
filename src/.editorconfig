@@ -253,6 +253,7 @@ csharp_style_prefer_unbound_generic_type_in_nameof = true:suggestion
 dotnet_diagnostic.SA1633.severity = none
 dotnet_diagnostic.SP1003.severity = suggestion
 dotnet_diagnostic.SA1011.severity = silent
+dotnet_diagnostic.SA1623.severity = suggestion
 
 [*.{cs,vb}]
 dotnet_style_coalesce_expression = true:suggestion
