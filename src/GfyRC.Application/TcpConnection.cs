@@ -51,20 +51,17 @@ public class TcpConnection(
             return;
         }
 
-        var headerData = TcpClientHeaderData.Extract(buffer, bytesRead);
-        if (!headerData.HasValue)
-        {
-            return;
-        }
+        var headerData = HttpRequest.Extract(buffer);
 
-        var host = headerData.Value.TargetHost;
-        var port = headerData.Value.TargetPort;
+        var host = headerData.Host;
+        var port = headerData.Port;
+        var method = headerData.Method;
 
         using var outboundClient = outboundClientProvider.Get();
         await outboundClient.Connect(host, port, ct);
         await using var outboundStream = outboundClient.GetStream();
 
-        if (headerData.Value.Method is "CONNECT")
+        if (method is "CONNECT")
         {
             await https.Handle(inboundStream, outboundStream, ct);
         }
