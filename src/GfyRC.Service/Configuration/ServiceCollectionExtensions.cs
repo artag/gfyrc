@@ -68,11 +68,12 @@ internal static class ServiceCollectionExtensions
         Func<TService, IServiceProvider, TService> decoratorFactory)
         where TService : class
     {
-        var descriptor = services
-            .FirstOrDefault(s => s.ServiceType == typeof(TService));
+        var descriptor = services.FirstOrDefault(s => s.ServiceType == typeof(TService));
 
         if (descriptor is null)
+        {
             return services;
+        }
 
         services.AddSingleton(provider =>
         {
@@ -87,10 +88,14 @@ internal static class ServiceCollectionExtensions
         this IServiceProvider provider, ServiceDescriptor descriptor)
     {
         if (descriptor.ImplementationInstance is not null)
+        {
             return descriptor.ImplementationInstance;
+        }
 
         if (descriptor.ImplementationFactory is not null)
+        {
             return descriptor.ImplementationFactory(provider);
+        }
 
         return ActivatorUtilities.GetServiceOrCreateInstance(
             provider, descriptor.ImplementationType!);
