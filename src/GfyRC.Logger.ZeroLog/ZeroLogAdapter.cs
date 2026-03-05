@@ -6,7 +6,7 @@ namespace GfyRC.Logger.ZeroLog;
 /// <summary>
 /// ZeroLog adapter to <see cref="ILog"/>.
 /// </summary>
-internal class ZeroLogAdapter : ILog
+internal sealed class ZeroLogAdapter : ILog
 {
     private static readonly Log Log =
         LogManager.GetLogger<ZeroLogAdapter>();
