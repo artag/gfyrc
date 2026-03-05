@@ -40,10 +40,9 @@ public class TcpConnection(
         }
     }
 
-    private async Task HandleInternal(
-        Stream inboundStream,
-        byte[] buffer,
-        CancellationToken ct)
+#pragma warning disable SP2101 // Method is too long
+    private async Task HandleInternal(Stream inboundStream, byte[] buffer, CancellationToken ct)
+#pragma warning restore SP2101 // Method is too long
     {
         var bytesRead = await inboundStream.ReadAsync(buffer, ct);
         if (bytesRead < 1)

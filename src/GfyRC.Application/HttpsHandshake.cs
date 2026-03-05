@@ -12,11 +12,14 @@ public class HttpsHandshake(
     : IHttpsHandshake
 {
     /// <inheritdoc/>
+#pragma warning disable SP2101 // Method is too long
     public byte[] FragmentData(byte[] data)
+#pragma warning restore SP2101 // Method is too long
     {
+        ArgumentNullException.ThrowIfNull(data);
         using var ms = new MemoryStream();
 
-        // 1. Обработка части до нулевого байта (SNI/Host часть)
+        // Processing the part before the null byte (SNI/Host part)
         var hostEnd = Array.IndexOf(data, (byte)0x00);
         var currentOffset = 0;
 
@@ -27,28 +30,26 @@ public class HttpsHandshake(
             currentOffset = segmentLen;
         }
 
-        // 2. Фрагментация оставшейся части случайными кусками
+        // Splitting the remainder part into random fragments
         while (currentOffset < data.Length)
         {
             var remaining = data.Length - currentOffset;
 
-            // Случайный размер чанка от 1 до остатка
+            // Random chunk size between 1 and the remaining length
             var chunkLen = generator.GetRandomInt(1, remaining + 1);
-
             WriteTlsPart(ms, data.AsSpan(currentOffset, chunkLen));
             currentOffset += chunkLen;
         }
 
-        // 3. Отправка склеенного пакета одним махом
         return ms.ToArray();
     }
 
     /// <summary>
     /// Writes a data chunk to the stream, prepending a TLS header.
     /// </summary>
-    /// <param name="ms">Memory stream.</param>
+    /// <param name="stream">Stream.</param>
     /// <param name="payload">Payload.</param>
-    private static void WriteTlsPart(MemoryStream ms, ReadOnlySpan<byte> payload)
+    private static void WriteTlsPart(Stream stream, ReadOnlySpan<byte> payload)
     {
         Span<byte> header = stackalloc byte[5];
 
@@ -60,20 +61,7 @@ public class HttpsHandshake(
         var payloadLength = (ushort)payload.Length;
         BinaryPrimitives.WriteUInt16BigEndian(destination, payloadLength);
 
-        ms.Write(header);
-        ms.Write(payload);
-
-        /*
-        // Header: 16 (Handshake), 03 04 (Version)
-        ms.Write(new byte[] { 0x16, 0x03, 0x04 }, 0, 3);
-
-        // Chunk length (2 bytes, Big Endian)
-        var len = (ushort)payload.Length;
-        ms.WriteByte((byte)(len >> 8));
-        ms.WriteByte((byte)(len & 0xFF));
-
-        // Сами данные
-        ms.Write(payload);
-        */
+        stream.Write(header);
+        stream.Write(payload);
     }
 }
