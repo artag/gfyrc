@@ -1,9 +1,9 @@
 {
   "Proxy": {
-    "Port": 8882
+    "port": 8882
   },
-  "Logger": {
-    "PrefixFormat": "%date %time [%level] ",
-    "PoolSize": 1024
-  }
+    "Logger": {
+        "prefixFormat": "%{localtime:hh\\:mm\\:ss\\.fff} [%level] ",
+        "poolSize": 1024
+    }
 }
