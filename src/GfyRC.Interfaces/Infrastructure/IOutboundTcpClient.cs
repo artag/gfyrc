@@ -3,7 +3,7 @@
 /// <summary>
 /// Outbound TCP client.
 /// </summary>
-public interface IOutboundTcpClient : IDIMarker, IDisposable
+public interface IOutboundTcpClient : IDisposable
 {
     /// <summary>
     /// Connects the client to a remote TCP host using the specified endpoint

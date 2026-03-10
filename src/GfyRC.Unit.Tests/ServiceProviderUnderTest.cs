@@ -18,7 +18,7 @@ internal static class ServiceProviderUnderTest
         params (Type ServiceType, object Instance)[]? mappings)
     {
         var services = new ServiceCollection();
-        services.RegisterAll();
+        services.RegisterAllServices();
 
         if (mappings is null)
         {

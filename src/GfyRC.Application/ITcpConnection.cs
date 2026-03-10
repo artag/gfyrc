@@ -1,12 +1,11 @@
 ﻿using System.Net.Sockets;
-using GfyRC.Interfaces;
 
 namespace GfyRC.Application;
 
 /// <summary>
 /// TCP connection.
 /// </summary>
-public interface ITcpConnection : IDIMarker
+public interface ITcpConnection
 {
     /// <summary>
     /// Handle TCP connection.

@@ -3,7 +3,7 @@
 /// <summary>
 /// Inbound TCP client.
 /// </summary>
-public interface IInboundTcpClient : IDIMarker, IDisposable
+public interface IInboundTcpClient : IDisposable
 {
     /// <summary>
     /// Returns the stream used to read and write data to the listener.

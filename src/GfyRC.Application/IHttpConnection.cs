@@ -1,11 +1,9 @@
-﻿using GfyRC.Interfaces;
-
-namespace GfyRC.Application;
+﻿namespace GfyRC.Application;
 
 /// <summary>
 /// HTTP connection.
 /// </summary>
-public interface IHttpConnection : IDIMarker
+public interface IHttpConnection
 {
     /// <summary>
     /// Handle HTTP connection.

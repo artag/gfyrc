@@ -3,7 +3,7 @@
 /// <summary>
 /// Logger.
 /// </summary>
-public interface ILog : IDIMarker
+public interface ILog
 {
     /// <summary>
     /// Returns a log message builder of debug level.

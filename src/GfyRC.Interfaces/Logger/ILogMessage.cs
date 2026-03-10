@@ -3,7 +3,7 @@
 /// <summary>
 /// Represents a log message being built.
 /// </summary>
-public interface ILogMessage : IDIMarker
+public interface ILogMessage
 {
     /// <summary>
     /// Appends a value of type string to the message.

@@ -5,7 +5,7 @@ namespace GfyRC.Interfaces.Infrastructure;
 /// <summary>
 /// Inbound TCP client <see cref="IInboundTcpClient"/> provider.
 /// </summary>
-public interface IInboundTcpClientProvider : IDIMarker
+public interface IInboundTcpClientProvider
 {
 #pragma warning disable CA1716 // Identifiers should not match keywords
 

@@ -22,9 +22,9 @@ internal class Program
     /// </summary>
     /// <param name="args">Input arguments from a CLI.</param>
     /// <returns>An asynchronous operation.</returns>
-    [RequiresUnreferencedCode(
-        "Calls GfyRC.Service.ServiceCollectionExtensions.RegisterAll()")]
     [RequiresDynamicCode(
+        "Calls Microsoft.Extensions.Configuration.ConfigurationBinder.Get<T>()")]
+    [RequiresUnreferencedCode(
         "Calls Microsoft.Extensions.Configuration.ConfigurationBinder.Get<T>()")]
     [SuppressMessage(
         "Maintainability",
@@ -50,7 +50,7 @@ internal class Program
                 .ConfigureLog(settings)
                 .AddHostedService<ProxyService>()
                 .AddSingleton<Settings>(settings)
-                .RegisterAll();
+                .RegisterAllServices();
 
             using var host = builder.Build();
 

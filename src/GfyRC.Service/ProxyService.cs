@@ -48,7 +48,7 @@ internal class ProxyService : BackgroundService
     {
         TcpListener.Start();
         _log.Info($"Proxy {AppName} started on {_host.ToString()}:{_port}");
-        _log.Info("\nPress Ctrl+C to stop.");
+        _log.Info("Press Ctrl+C to stop.");
         return base.StartAsync(cancellationToken);
     }
 

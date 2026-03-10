@@ -3,7 +3,7 @@
 /// <summary>
 /// Outbound TCP client <see cref="IOutboundTcpClient"/> provider.
 /// </summary>
-public interface IOutboundTcpClientProvider : IDIMarker
+public interface IOutboundTcpClientProvider
 {
 #pragma warning disable CA1716 // Identifiers should not match keywords
 

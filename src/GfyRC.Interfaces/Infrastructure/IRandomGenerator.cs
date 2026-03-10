@@ -3,7 +3,7 @@
 /// <summary>
 /// Random generator.
 /// </summary>
-public interface IRandomGenerator : IDIMarker
+public interface IRandomGenerator
 {
     /// <summary>
     /// Generates a random integer between a specified inclusive lower bound
