@@ -1,4 +1,5 @@
 ﻿using System.Diagnostics.CodeAnalysis;
+using GfyRC.Application;
 using GfyRC.Utils;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
@@ -45,36 +46,18 @@ internal static class LogConfiguration
         this IHostApplicationBuilder builder)
     {
         builder.Logging.ClearProviders();
-        var console = ConfigureConsoleAppender(builder);
-        var config = CreateLogConfiguration(console);
+        var settings = builder.ReadSettings();
+        var console = ConfigureConsoleAppender(settings);
+        var config = CreateLogConfiguration(settings, console);
+
+        LogManager.Shutdown();
         LogManager.Initialize(config);
+
         return builder;
     }
 
-    private static ZeroLogConfiguration CreateLogConfiguration(
-        ConsoleAppender console)
+    private static ConsoleAppender ConfigureConsoleAppender(Settings settings)
     {
-        return new ZeroLogConfiguration
-        {
-            LogMessagePoolSize = 1024,
-            RootLogger =
-            {
-                Appenders =
-                {
-                    console,
-                },
-            },
-        };
-    }
-
-    [RequiresDynamicCode(
-        "Calls Microsoft.Extensions.Configuration.ConfigurationBinder.Get<T>()")]
-    [RequiresUnreferencedCode(
-        "Calls Microsoft.Extensions.Configuration.ConfigurationBinder.Get<T>()")]
-    private static ConsoleAppender ConfigureConsoleAppender(
-        IHostApplicationBuilder builder)
-    {
-        var settings = builder.ReadSettings();
         return settings.Logger.PrefixFormat.IsNullOrWhiteSpace()
             ? new ConsoleAppender()
             : new ConsoleAppender
@@ -84,5 +67,21 @@ internal static class LogConfiguration
                     PrefixPattern = settings.Logger.PrefixFormat!,
                 },
             };
+    }
+
+    private static ZeroLogConfiguration CreateLogConfiguration(
+        Settings settings, ConsoleAppender console)
+    {
+        return new ZeroLogConfiguration
+        {
+            LogMessagePoolSize = settings.Logger.PoolSize,
+            RootLogger =
+            {
+                Appenders =
+                {
+                    console,
+                },
+            },
+        };
     }
 }
