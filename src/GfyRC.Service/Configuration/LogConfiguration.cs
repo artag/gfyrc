@@ -1,6 +1,7 @@
-﻿using GfyRC.Application;
+﻿using System.Diagnostics.CodeAnalysis;
 using GfyRC.Utils;
-using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Hosting;
+using Microsoft.Extensions.Logging;
 using ZeroLog;
 using ZeroLog.Appenders;
 using ZeroLog.Configuration;
@@ -14,18 +15,40 @@ namespace GfyRC.Service.Configuration;
 internal static class LogConfiguration
 {
     /// <summary>
+    /// Configure default logger.
+    /// </summary>
+    public static void ConfigureDefaultLog()
+    {
+        LogManager.Initialize(
+            new ZeroLogConfiguration
+            {
+                RootLogger =
+                {
+                    Appenders =
+                    {
+                        new ConsoleAppender(),
+                    },
+                },
+            });
+    }
+
+    /// <summary>
     /// Configure logger.
     /// </summary>
-    /// <param name="services">Sevices.</param>
-    /// <param name="setting">Settings.</param>
-    /// <returns>Services.</returns>
-    public static IServiceCollection ConfigureLog(
-        this IServiceCollection services, Settings setting)
+    /// <param name="builder">Hosted application and services builder.</param>
+    /// <returns>Hosted application and services builder with configured logger.</returns>
+    [RequiresDynamicCode(
+        "Calls Microsoft.Extensions.Configuration.ConfigurationBinder.Get<T>()")]
+    [RequiresUnreferencedCode(
+        "Calls Microsoft.Extensions.Configuration.ConfigurationBinder.Get<T>()")]
+    public static IHostApplicationBuilder ConfigureLog(
+        this IHostApplicationBuilder builder)
     {
-        var console = ConfigureConsoleAppender(setting);
+        builder.Logging.ClearProviders();
+        var console = ConfigureConsoleAppender(builder);
         var config = CreateLogConfiguration(console);
         LogManager.Initialize(config);
-        return services;
+        return builder;
     }
 
     private static ZeroLogConfiguration CreateLogConfiguration(
@@ -44,14 +67,22 @@ internal static class LogConfiguration
         };
     }
 
-    private static ConsoleAppender ConfigureConsoleAppender(Settings setting) =>
-        setting.Logger.PrefixFormat.IsNullOrWhiteSpace()
+    [RequiresDynamicCode(
+        "Calls Microsoft.Extensions.Configuration.ConfigurationBinder.Get<T>()")]
+    [RequiresUnreferencedCode(
+        "Calls Microsoft.Extensions.Configuration.ConfigurationBinder.Get<T>()")]
+    private static ConsoleAppender ConfigureConsoleAppender(
+        IHostApplicationBuilder builder)
+    {
+        var settings = builder.ReadSettings();
+        return settings.Logger.PrefixFormat.IsNullOrWhiteSpace()
             ? new ConsoleAppender()
             : new ConsoleAppender
             {
                 Formatter = new DefaultFormatter
                 {
-                    PrefixPattern = setting.Logger.PrefixFormat!,
+                    PrefixPattern = settings.Logger.PrefixFormat!,
                 },
             };
+    }
 }
