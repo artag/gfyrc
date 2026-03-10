@@ -7,9 +7,9 @@ namespace GfyRC.Application;
 /// Command. Fragment input data to random chunks.
 /// </summary>
 /// <param name="generator">Random generator.</param>
-public class HttpsHandshake(
+public class TlsHandshake(
     IRandomGenerator generator)
-    : IHttpsHandshake
+    : ITlsHandshake
 {
     /// <inheritdoc/>
 #pragma warning disable SP2101 // Method is too long

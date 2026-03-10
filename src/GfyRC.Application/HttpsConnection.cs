@@ -7,7 +7,7 @@ namespace GfyRC.Application;
 /// </summary>
 /// <param name="handshake">Handshake on HTTPS connection.</param>
 public class HttpsConnection(
-    IHttpsHandshake handshake)
+    ITlsHandshake handshake)
     : IHttpsConnection
 {
     private readonly byte[] _okResponse =

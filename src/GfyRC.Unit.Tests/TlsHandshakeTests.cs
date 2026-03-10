@@ -8,23 +8,23 @@ using Moq;
 namespace GfyRC.Unit.Tests;
 
 /// <summary>
-/// Tests for <see cref="IHttpsHandshake"/>.
+/// Tests for <see cref="ITlsHandshake"/>.
 /// </summary>
-public class HttpsHandshakeTests : IDisposable
+public class TlsHandshakeTests : IDisposable
 {
     private readonly Mock<IRandomGenerator> _generator;
     private readonly ServiceProvider _serviceProvider;
-    private readonly IHttpsHandshake _sut;
+    private readonly ITlsHandshake _sut;
 
     /// <summary>
-    /// Initializes a new instance of the <see cref="HttpsHandshakeTests"/> class.
+    /// Initializes a new instance of the <see cref="TlsHandshakeTests"/> class.
     /// </summary>
-    public HttpsHandshakeTests()
+    public TlsHandshakeTests()
     {
         _generator = new Mock<IRandomGenerator>();
         _serviceProvider = ServiceProviderUnderTest
             .Create((typeof(IRandomGenerator), _generator.Object));
-        _sut = _serviceProvider.GetRequiredService<IHttpsHandshake>();
+        _sut = _serviceProvider.GetRequiredService<ITlsHandshake>();
     }
 
     /// <inheritdoc />

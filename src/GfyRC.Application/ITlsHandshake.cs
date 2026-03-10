@@ -5,7 +5,7 @@ namespace GfyRC.Application;
 /// <summary>
 /// Handshake on HTTPS connection.
 /// </summary>
-public interface IHttpsHandshake : IDIMarker
+public interface ITlsHandshake : IDIMarker
 {
     /// <summary>
     /// Fragment input data to random chunks.
