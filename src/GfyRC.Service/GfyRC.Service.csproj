@@ -4,6 +4,7 @@
     <OutputType>Exe</OutputType>
     <PublishAot>true</PublishAot>
     <InvariantGlobalization>true</InvariantGlobalization>
+    <AssemblyName>gfyrc</AssemblyName>
   </PropertyGroup>
 
   <ItemGroup>
