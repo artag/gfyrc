@@ -29,6 +29,10 @@ internal class Program
         Justification = "It is hard to make a short main method")]
     internal static async Task Main(string[] args)
     {
+#if WINDOWS
+        ConsoleConfiguration.EnableAnsiSupportInWindowsConsole();
+#endif
+
         LogConfiguration.ConfigureDefaultLog();
         var defaultLog = LogManager.GetLogger<Program>();
         ILog? log = null;

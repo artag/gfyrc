@@ -19,6 +19,10 @@
     <ProjectReference Include="..\GfyRC.Utils\GfyRC.Utils.csproj" />
   </ItemGroup>
 
+  <PropertyGroup>
+    <DefineConstants Condition="$([MSBuild]::IsOSPlatform('Windows'))">$(DefineConstants);WINDOWS</DefineConstants>
+  </PropertyGroup>
+
   <ItemGroup>
     <None Update="settings.json">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
