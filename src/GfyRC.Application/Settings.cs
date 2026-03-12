@@ -8,16 +8,25 @@ namespace GfyRC.Application;
 public record Settings
 {
     /// <summary>
+    /// Initializes a new instance of the <see cref="Settings"/> class.
+    /// </summary>
+    public Settings()
+    {
+        Proxy = new ProxySettings();
+        Logger = new LoggerSettings();
+    }
+
+    /// <summary>
     /// Proxy settings.
     /// </summary>
     [Required]
-    public ProxySettings Proxy { get; init; } = null!;
+    public ProxySettings Proxy { get; init; }
 
     /// <summary>
     /// Logger settings.
     /// </summary>
     [Required]
-    public LoggerSettings Logger { get; init; } = null!;
+    public LoggerSettings Logger { get; init; }
 }
 
 /// <summary>
@@ -25,6 +34,13 @@ public record Settings
 /// </summary>
 public record ProxySettings
 {
+    /// <summary>
+    /// Initializes a new instance of the <see cref="ProxySettings"/> class.
+    /// </summary>
+    public ProxySettings()
+    {
+    }
+
     /// <summary>
     /// Proxy listening port.
     /// </summary>
@@ -55,6 +71,13 @@ public record ProxySettings
 /// </summary>
 public record LoggerSettings
 {
+    /// <summary>
+    /// Initializes a new instance of the <see cref="LoggerSettings"/> class.
+    /// </summary>
+    public LoggerSettings()
+    {
+    }
+
     /// <summary>
     /// Prefix format to logging message.
     /// </summary>
