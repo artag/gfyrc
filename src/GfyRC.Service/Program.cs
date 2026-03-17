@@ -2,6 +2,7 @@
 using GfyRC.Interfaces;
 using GfyRC.Interfaces.Logger;
 using GfyRC.Service.Configuration;
+using GfyRC.Service.Usage;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using ZeroLog;
@@ -49,6 +50,8 @@ internal class Program
             using var host = builder.Build();
 
             log = host.Services.GetRequiredService<ILog>();
+            host.LogSettings(log);
+
             using var cts = new CancellationTokenSource();
             Console.CancelKeyPress += (_, e) =>
             {

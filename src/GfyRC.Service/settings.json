@@ -1,6 +1,7 @@
 {
   "Proxy": {
-    "port": 8882
+    "port": 8882,
+    "bufferSizeBytes": 8192
   },
     "Logger": {
         "prefixFormat": "%{localtime:hh\\:mm\\:ss\\.fff} [%level] ",

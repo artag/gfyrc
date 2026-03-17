@@ -27,6 +27,15 @@ public record Settings
     /// </summary>
     [Required]
     public LoggerSettings Logger { get; init; }
+
+    /// <summary>
+    /// Return settings values as string.
+    /// </summary>
+    /// <returns>Settings values as string.</returns>
+    public string ToLog() =>
+        $"{nameof(Settings)}:\n" +
+        Proxy.ToLog() + "\n" +
+        Logger.ToLog();
 }
 
 /// <summary>
@@ -64,6 +73,15 @@ public record ProxySettings
         65535,
         ErrorMessage = "Buffer size in bytes must be between 1024 and 65535.")]
     public int BufferSizeBytes { get; init; } = 8192;
+
+    /// <summary>
+    /// Return settings values as string.
+    /// </summary>
+    /// <returns>Settings values as string.</returns>
+    public string ToLog() =>
+        $"{nameof(ProxySettings)}:\n" +
+        $"- Port: '{nameof(Port)}'='{Port}'\n" +
+        $"- TCP connection buffer size in bytes: {nameof(BufferSizeBytes)}={BufferSizeBytes}";
 }
 
 /// <summary>
@@ -97,4 +115,13 @@ public record LoggerSettings
         65535,
         ErrorMessage = "Log message pool size must be between 1 and 65535.")]
     public int PoolSize { get; init; } = 2048;
+
+    /// <summary>
+    /// Return settings values as string.
+    /// </summary>
+    /// <returns>Settings values as string.</returns>
+    public string ToLog() =>
+        $"{nameof(LoggerSettings)}:\n" +
+        $"- Prefix format: '{nameof(PrefixFormat)}'='{PrefixFormat}'\n" +
+        $"- Logger pool size: '{nameof(PoolSize)}'='{PoolSize}'";
 }
