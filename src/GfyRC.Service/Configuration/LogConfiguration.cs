@@ -1,5 +1,4 @@
-﻿using System.Diagnostics.CodeAnalysis;
-using GfyRC.Application;
+﻿using GfyRC.Application;
 using GfyRC.Utils;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
@@ -38,10 +37,6 @@ internal static class LogConfiguration
     /// </summary>
     /// <param name="builder">Hosted application and services builder.</param>
     /// <returns>Hosted application and services builder with configured logger.</returns>
-    [RequiresDynamicCode(
-        "Calls Microsoft.Extensions.Configuration.ConfigurationBinder.Get<T>()")]
-    [RequiresUnreferencedCode(
-        "Calls Microsoft.Extensions.Configuration.ConfigurationBinder.Get<T>()")]
     public static IHostApplicationBuilder ConfigureLog(
         this IHostApplicationBuilder builder)
     {
