@@ -17,6 +17,8 @@ public record ExpectedHttpHeaderData(string Method, string Host, int Port);
 /// </summary>
 public class ExtractExtractHttpHeaderDataTests
 {
+#pragma warning disable CA1812 // Avoid uninstantiated internal classes
+
     private sealed class ExtractHttpHeaderDataTestCases
         : TheoryData<byte[], ExpectedHttpHeaderData>
     {
@@ -122,6 +124,8 @@ Connection: Keep-Alive
                 new ExpectedHttpHeaderData("PUT", "site.com", 5000));
         }
     }
+
+#pragma warning restore CA1812 // Avoid uninstantiated internal classes
 
     /// <summary>
     /// Extract HTTP(S) header data from request.

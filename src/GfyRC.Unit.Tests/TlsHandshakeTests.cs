@@ -33,6 +33,7 @@ public class TlsHandshakeTests : IDisposable
         _serviceProvider?.Dispose();
     }
 
+#pragma warning disable CA1812 // Avoid uninstantiated internal classes
 #pragma warning disable CA1861 // Avoid constant arrays as arguments
 
     private sealed class FragmentInitialTlsDataTestCases
@@ -93,9 +94,10 @@ public class TlsHandshakeTests : IDisposable
                 File.ReadAllBytes(@"TestData/803613681300_out.bin"),
                 new[] { 1679, 32, 24, 1, });
         }
-
-#pragma warning restore CA1861 // Avoid constant arrays as arguments
     }
+
+#pragma warning restore CA1812 // Avoid uninstantiated internal classes
+#pragma warning restore CA1861 // Avoid constant arrays as arguments
 
     /// <summary>
     /// Test data fragmentation before handshake.
