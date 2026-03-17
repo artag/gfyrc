@@ -16,8 +16,12 @@
     <Version>1.0.0</Version>
   </PropertyGroup>
 
-  <!-- Threat warnings as errors -->
+  <PropertyGroup>
+    <IsTrimmable>true</IsTrimmable>
+    <EnableAotAnalyzer>true</EnableAotAnalyzer>
+  </PropertyGroup>
 
+  <!-- Threat warnings as errors -->
   <PropertyGroup>
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
   </PropertyGroup>
