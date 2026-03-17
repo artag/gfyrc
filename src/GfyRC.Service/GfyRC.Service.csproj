@@ -2,9 +2,17 @@
 
   <PropertyGroup>
     <OutputType>Exe</OutputType>
-    <PublishAot>true</PublishAot>
-    <InvariantGlobalization>true</InvariantGlobalization>
     <AssemblyName>gfyrc</AssemblyName>
+    <!-- Publish options -->
+    <PublishAot>true</PublishAot>                                <!-- Publish as Native AOT -->
+    <OptimizationPreference>Size</OptimizationPreference>        <!-- Optimization size and speed on publish -->
+    <StackTraceSupport>false</StackTraceSupport>                 <!-- Disable text error report -->
+    <InvariantGlobalization>true</InvariantGlobalization>        <!-- Disable specific formats support -->
+    <EventSourceSupport>false</EventSourceSupport>               <!-- Disable EventSource infrastructure -->
+    <UseSystemResourceKeys>true</UseSystemResourceKeys>          <!-- Delete text errors descriptions inside .NET -->
+    <DebugType>none</DebugType>                                  <!-- Delete debug information -->
+    <TrimMode>link</TrimMode>                                    <!-- Trim unused code -->
+    <ConsoleLoggerConfigurable>false</ConsoleLoggerConfigurable> <!-- Disable console logger configuration -->
   </PropertyGroup>
 
   <ItemGroup>
