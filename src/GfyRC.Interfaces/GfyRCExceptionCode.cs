@@ -11,17 +11,22 @@ public enum GfyRCExceptionCode
     Unknown = 0,
 
     /// <summary>
+    /// Error on read settings.
+    /// </summary>
+    ReadSettingsError = 1,
+
+    /// <summary>
     /// Invalid HTTP request.
     /// </summary>
-    InvalidHttpRequest = 1,
+    InvalidHttpRequest = 2,
 
     /// <summary>
     /// Invalid HTTP request first line.
     /// </summary>8
-    InvalidHttpRequestFirstLine = 2,
+    InvalidHttpRequestFirstLine = 3,
 
     /// <summary>
     /// Missing 'Host' header.
     /// </summary>
-    MissingHostHeader = 3,
+    MissingHostHeader = 4,
 }
